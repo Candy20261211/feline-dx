@@ -35,6 +35,15 @@ Open `index.html` in any browser. No build step, no dependencies, no backend.
 Look-alike conditions use different (even opposite) treatments; the wrong choice makes
 it worse. Bring these clues to your vet.
 
+## References
+
+Differential points follow current feline practice guidelines:
+
+- **AAHA / AAFP** — Feline Life Stage Guidelines
+- **ISFM** — consensus guidelines (FIP, triaditis, FCV / stomatitis)
+- **WSAVA** — vaccination guidelines
+- **Feline internal-medicine references** — hepatic amyloidosis, hemotropic mycoplasma
+
 ---
 
 **Lynx Team**
