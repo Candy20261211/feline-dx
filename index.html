@@ -69,11 +69,12 @@
 
   .hidden{display:none;}
   #landing.hidden{display:none;}
-  #landing{min-height:88vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:radial-gradient(1100px 600px at 30% 40%,rgba(255,178,94,.08),transparent 60%),radial-gradient(900px 500px at 72% 62%,rgba(255,138,92,.07),transparent 60%);}
-  .cover-wrap{position:relative;cursor:pointer;overflow:hidden;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.6),0 0 0 1px var(--line);}
-  .cover-img{display:block;width:min(1080px,94vw);height:auto;border-radius:18px;}
+  #landing{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0d0918;}
+  .cover-wrap{position:relative;width:100%;height:100%;cursor:pointer;overflow:hidden;}
+  .cover-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
   .shine{position:absolute;top:0;left:-60%;width:55%;height:100%;background:linear-gradient(115deg,transparent 20%,rgba(255,240,210,.22) 50%,transparent 80%);animation:shine 3.6s ease-in-out infinite;pointer-events:none;}
   @keyframes shine{0%{left:-60%;}55%,100%{left:120%;}}
+  @media(max-width:760px){.cover-img{object-fit:contain;}}
 </style>
 </head>
 <body>
