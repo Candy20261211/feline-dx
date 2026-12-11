@@ -44,6 +44,7 @@
   }
   .result .rlabel{color:var(--accent);font-size:12px;letter-spacing:2px;margin-bottom:6px;font-weight:600;text-transform:uppercase;}
   .result b{color:var(--ok);font-weight:700;}
+  .note{margin-top:10px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;line-height:1.6;}
 
   .back{margin-top:14px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit;}
   .back:hover{color:var(--ink);border-color:var(--accent2);}
@@ -81,6 +82,7 @@
       <button class="entry" data-flow="jaundice">Jaundice, lethargic, not eating<small>Hemotropic Mycoplasma vs. Triaditis</small></button>
       <button class="entry" data-flow="whitestool">White stool<small>Rule out multiple causes</small></button>
       <button class="entry" data-flow="collapse">Sudden collapse, swollen belly, pale gums<small>Hemoperitoneum</small></button>
+      <button class="entry" data-flow="blocked">Straining to urinate, crying (male cat)<small>Urethral blockage vs. Cystitis</small></button>
     </div>
   </div>
 
@@ -153,6 +155,14 @@ const flows = {
       {label:"Yes (high-risk breed + liver history)", result:"Suspect <b>hepatic amyloidosis → liver rupture</b> (hemoperitoneum): emergency — stabilize BP, IV fluids, tap ascites (bloody), ultrasound. Confirmed by biopsy; no cure."},
       {label:"No", result:"Check <b>trauma / other bleeding</b> (e.g. tumor rupture) first — emergency either way."}
     ]
+  },
+  blocked: {
+    title:"Straining to urinate, crying",
+    question:"Completely blocked (bladder hard like a ball), or still passing a little (blood-tinged)?",
+    options:[
+      {label:"Completely blocked, bladder hard & distended", result:"<b>Urethral blockage</b> (male-cat emergency): cannot pass urine. Emergency — immediate catheterization; untreated → uremia within 24h."},
+      {label:"Passing a little, blood-tinged", result:"Leaning <b>cystitis / FLUTD</b>: anti-inflammatory + pain relief, increase water intake, rule out infection."}
+    ]
   }
 };
 
@@ -190,7 +200,8 @@ function showResult(html){
   const r = document.createElement('div');
   r.className='result';
   r.id='result-box';
-  r.innerHTML = '<div class="rlabel">Assessment (for your vet)</div>'+html;
+  r.innerHTML = '<div class="rlabel">Assessment (for your vet)</div>'+html
+    + '<div class="note">Age, vaccine history, and FeLV/FIV status change the odds — tell your vet.</div>';
   stepFlow.appendChild(r);
 }
 
