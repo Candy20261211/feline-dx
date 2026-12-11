@@ -172,6 +172,8 @@ function renderFlow(id){
     const b = document.createElement('button');
     b.className='opt'; b.textContent=o.label;
     b.onclick=()=>{
+      const old = document.getElementById('result-box');
+      if(old) old.remove();
       if(o.next){ renderFlow(o.next); }
       else { showResult(o.result); }
     };
@@ -187,6 +189,7 @@ function renderFlow(id){
 function showResult(html){
   const r = document.createElement('div');
   r.className='result';
+  r.id='result-box';
   r.innerHTML = '<div class="rlabel">Assessment (for your vet)</div>'+html;
   stepFlow.appendChild(r);
 }
