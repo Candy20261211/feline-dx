@@ -63,10 +63,41 @@
   }
   .entry:hover{border-color:var(--accent);background:#152238;}
   .entry small{display:block;margin-top:6px;color:var(--dim);font-size:12px;}
+
+  .hidden{display:none;}
+  #landing.hidden{display:none;}
+  #landing{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;}
+  .landing-box{max-width:560px;}
+  .landing-box svg{margin-bottom:18px;filter:drop-shadow(0 0 18px rgba(77,216,230,.45));}
+  .landing-box h1{font-size:38px;}
+  .landing-lead{margin-top:14px;font-size:16px;color:var(--muted);line-height:1.7;}
+  .start{margin-top:28px;font-size:17px;font-weight:700;color:#06121a;background:var(--accent);border:none;border-radius:12px;padding:16px 30px;cursor:pointer;font-family:inherit;letter-spacing:.5px;box-shadow:0 0 24px rgba(77,216,230,.4);}
+  .start:hover{background:#6ae6f0;}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div id="landing">
+    <div class="landing-box">
+      <svg viewBox="0 0 200 160" width="130" height="104" aria-label="lynx head">
+        <path d="M42 72 L58 32 L78 58" fill="none" stroke="#4dd8e6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M158 72 L142 32 L122 58" fill="none" stroke="#4dd8e6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M55 40 L51 26 M61 36 L59 22" stroke="#4dd8e6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M145 40 L149 26 M139 36 L141 22" stroke="#4dd8e6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M42 78 Q42 132 100 138 Q158 132 158 78" fill="none" stroke="#4dd8e6" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="80" cy="98" rx="10" ry="13" fill="#4dd8e6"/>
+        <ellipse cx="120" cy="98" rx="10" ry="13" fill="#4dd8e6"/>
+        <path d="M96 116 L104 116 L100 123 Z" fill="#4dd8e6"/>
+        <path d="M38 112 L68 115 M38 122 L68 121 M162 112 L132 115 M162 122 L132 121" stroke="#4dd8e6" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div class="tag">AGENT STACK 48 · TRACK 1</div>
+      <h1>Feline <span class="accent">Differential</span> Diagnosis</h1>
+      <p class="landing-lead">Rule-out logic for overlapping symptoms — pick the main sign, answer one question, narrow it to what matters. Wrong pick, wrong drug, the cat gets worse.</p>
+      <button id="start-btn" class="start">Start diagnosis →</button>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
   <header>
     <span class="tag">AGENT STACK 48 · TRACK 1</span>
     <h1>Feline <span class="accent">Differential</span> Diagnosis</h1>
@@ -93,9 +124,15 @@
     <div class="disc"><b>AI-assisted reference only — final diagnosis by a veterinarian.</b> Look-alike conditions use different (even opposite) treatments; the wrong choice makes it worse. Bring these clues to your vet.</div>
     <div class="brand">LYNX TEAM</div>
   </footer>
+  </div><!-- /app -->
 </div>
 
 <script>
+document.getElementById('start-btn').onclick=()=>{
+  document.getElementById('landing').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+};
+
 const flows = {
   mouth: {
     title:"Mouth ulcers, drooling, won't eat",
