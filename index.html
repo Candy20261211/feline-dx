@@ -73,8 +73,9 @@
   .cover-wrap{position:relative;width:100%;height:100%;cursor:pointer;overflow:hidden;}
   .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(24px) brightness(.45);transform:scale(1.12);}
   .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;}
-  .shine{position:absolute;top:0;left:-60%;width:55%;height:100%;background:linear-gradient(115deg,transparent 20%,rgba(255,240,210,.22) 50%,transparent 80%);animation:shine 3.6s ease-in-out infinite;pointer-events:none;}
-  @keyframes shine{0%{left:-60%;}55%,100%{left:120%;}}
+  .btn-glow{position:absolute;left:4.5%;top:69.6%;width:14%;height:9.2%;border-radius:12px;overflow:hidden;pointer-events:none;}
+  .btn-glow::after{content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(115deg,transparent 20%,rgba(255,240,210,.55) 50%,transparent 80%);animation:btnshine 2.6s ease-in-out infinite;}
+  @keyframes btnshine{0%{left:-60%;}55%,100%{left:130%;}}
   @media(max-width:760px){.cover-img{object-fit:contain;}}
 </style>
 </head>
@@ -84,7 +85,7 @@
     <div class="cover-wrap" id="cover-click">
       <img class="cover-bg" src="cover-v2.jpg" alt="" aria-hidden="true">
       <img class="cover-img" src="cover-v2.jpg" alt="Feline Differential Diagnosis — tap to start">
-      <div class="shine"></div>
+      <div class="btn-glow"></div>
     </div>
   </div>
 
