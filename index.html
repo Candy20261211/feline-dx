@@ -72,9 +72,8 @@
   #landing{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(1000px 560px at 50% 38%,rgba(255,178,94,.14),transparent 62%),radial-gradient(1400px 800px at 28% 65%,rgba(122,84,200,.10),transparent 60%),#0d0918;}
   .cover-wrap{position:relative;width:min(1180px,93vw);aspect-ratio:16/9;cursor:pointer;border-radius:20px;overflow:hidden;box-shadow:0 34px 100px rgba(0,0,0,.72),0 0 0 1px rgba(255,178,94,.16),0 0 70px rgba(255,150,60,.14);animation:coverin .85s cubic-bezier(.22,.9,.3,1);}
   .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
-  .btn-glow{position:absolute;left:4.5%;top:69.6%;width:14%;height:9.2%;border-radius:12px;overflow:hidden;pointer-events:none;}
-  .btn-glow::after{content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(115deg,transparent 20%,rgba(255,240,210,.55) 50%,transparent 80%);animation:btnshine 2.6s ease-in-out infinite;}
-  @keyframes btnshine{0%{left:-60%;}55%,100%{left:130%;}}
+  .btn-glow{position:absolute;left:6.4%;top:67.7%;width:17.9%;height:7.7%;border-radius:14px;pointer-events:none;box-shadow:0 0 20px rgba(255,150,60,.75),0 0 46px rgba(255,180,90,.4);animation:btnglow 2.4s ease-in-out infinite;}
+  @keyframes btnglow{0%,100%{opacity:.45;}50%{opacity:1;}}
   @keyframes coverin{from{opacity:0;transform:scale(.97) translateY(10px);}to{opacity:1;transform:none;}}
 </style>
 </head>
