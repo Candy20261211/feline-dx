@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Stack 48 - Interactive Cat</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #17120c;
+  perspective: 1000px;
+}
+/* 左侧标题区 */
+.copy {
+  position: relative;
+  z-index: 3;
+  max-width: 46%;
+  padding: 6vh 0 6vh 6vw;
+  color: #f6eedd;
+}
+.copy .tag {
+  font: 600 14px/1.4 ui-monospace, "SF Mono", monospace;
+  letter-spacing: .28em;
+  color: #dba64d;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.copy h1 {
+  font: 700 clamp(30px, 4.4vw, 54px)/1.06 ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  margin: 0 0 14px;
+  letter-spacing: -.01em;
+}
+.copy p {
+  font: 400 15px/1.6 ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  color: #b9aa9a;
+  margin: 0 0 22px;
+  max-width: 40ch;
+}
+.copy .btn {
+  display: inline-block;
+  font: 600 15px/1 ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  color: #17120c;
+  background: #dba64d;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.copy .btn:hover { transform: translateY(-2px); background: #e8b866; }
+/* 猫舞台 */
+.cat-stage {
+  position: absolute;
+  width: min(40%, 500px);
+  right: 5%;
+  bottom: 6%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 2;
+}
+.cat {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 15px 25px #0008);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.cat-stage::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 1%;
+  height: 15px;
+  background: #dba64d;
+  opacity: .25;
+  filter: blur(18px);
+  border-radius: 50%;
+}
+@media (max-width: 700px) {
+  .copy { max-width: 92%; padding: 7vh 6vw; }
+  .cat-stage { width: 65%; right: 2%; bottom: 5%; }
+}
+</style>
+</head>
+<body style="margin:0;background:#17120c">
+<section class="hero" id="hero">
+  <div class="copy">
+    <div class="tag">Agent Stack 48 · Track 1</div>
+    <h1>Feline Differential Diagnosis</h1>
+    <p>Rule-out reasoning for cat symptoms — walk each hypothesis through the physical exam and lab findings before deciding. Move your mouse: the cat tracks you.</p>
+    <a class="btn" href="#">Start diagnosis</a>
+  </div>
+  <div class="cat-stage" id="catStage">
+    <img class="cat" id="cat" src="./cat.png" alt="Interactive cat">
+  </div>
+</section>
+<script>
+(() => {
+  const hero = document.querySelector("#hero");
+  const stage = document.querySelector("#catStage");
+  const cat = document.querySelector("#cat");
+  if (!hero || !stage || !cat) return;
+
+  const state = {
+    x: 0, y: 0,
+    targetX: 0, targetY: 0,
+    tilt: 0,
+    targetTilt: 0,
+    time: 0,
+    active: false,
+    click: 0
+  };
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  hero.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const rect = hero.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) / rect.width;
+    const my = (e.clientY - rect.top) / rect.height;
+    // 猫对鼠标位置做轻微姿态响应
+    state.targetX = clamp((mx - .65) * 12, -7, 7);
+    state.targetY = clamp((my - .5) * 8, -5, 5);
+    state.targetTilt = clamp((mx - .5) * 8, -4, 4);
+    state.active = true;
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    state.targetX = 0;
+    state.targetY = 0;
+    state.targetTilt = 0;
+    state.active = false;
+  });
+
+  cat.addEventListener("click", () => { state.click = 1; });
+
+  let lastTime = 0;
+  function animate(timestamp) {
+    const dt = Math.min((timestamp - (lastTime || timestamp)) / 16.67, 2);
+    lastTime = timestamp;
+
+    const smooth = 1 - Math.pow(.82, dt);
+    state.x += (state.targetX - state.x) * smooth;
+    state.y += (state.targetY - state.y) * smooth;
+    state.tilt += (state.targetTilt - state.tilt) * smooth;
+    state.time += dt * .035;
+
+    // 呼吸
+    const breathe = Math.sin(state.time) * .35;
+    // 自然身体微动
+    const sway = Math.sin(state.time * .55) * .7;
+    // 点击反馈
+    state.click *= Math.pow(.88, dt);
+    const clickTilt = state.click * 3;
+
+    stage.style.transform = `
+      translate3d(${state.x}px, ${state.y}px, 0)
+      rotate(${state.tilt + sway + clickTilt}deg)
+      scale(${1 + breathe * .003})
+    `;
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
