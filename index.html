@@ -83,7 +83,22 @@
     color:#f0d9b4;font-size:clamp(9px,.83vw,15px);font-weight:600;letter-spacing:.2px;
     white-space:nowrap;backdrop-filter:blur(3px);}
   .tagbar b{color:#ffb464;font-size:1.15em;line-height:1;}
-  .btn-glow{position:absolute;left:8%;top:69.5%;width:15%;height:7%;border-radius:14px;cursor:pointer;box-shadow:0 0 20px rgba(255,150,60,.75),0 0 46px rgba(255,180,90,.4);animation:btnglow 2.4s ease-in-out infinite;}
+  .btn-glow{position:absolute;left:8%;top:69.5%;width:15%;height:7%;border-radius:14px;cursor:pointer;
+    box-shadow:0 0 20px rgba(255,150,60,.75),0 0 46px rgba(255,180,90,.4);
+    animation:btnglow 2.4s ease-in-out infinite;
+    transition:transform .18s cubic-bezier(.3,1.5,.5,1),box-shadow .18s ease,filter .18s ease;}
+  .cover-wrap:hover .btn-glow{transform:scale(1.07);filter:brightness(1.28);
+    box-shadow:0 0 34px rgba(255,170,80,1),0 0 80px rgba(255,190,100,.65);}
+  .cover-wrap:active .btn-glow{transform:scale(.96);}
+  .btn-glow::after{content:'';position:absolute;inset:-4px;border-radius:18px;
+    border:2px solid rgba(255,214,150,.85);opacity:0;pointer-events:none;}
+  .cover-wrap:hover .btn-glow::after{animation:btnring 1.6s ease-out infinite;}
+  @keyframes btnring{0%{opacity:.85;transform:scale(1);}100%{opacity:0;transform:scale(1.55);}}
+  .wave{position:fixed;border-radius:50%;pointer-events:none;z-index:50;
+    background:radial-gradient(circle,rgba(255,222,160,.95),rgba(255,170,70,.45) 45%,transparent 70%);
+    animation:wavespread .62s ease-out forwards;}
+  @keyframes wavespread{0%{width:10px;height:10px;opacity:.95;transform:translate(-50%,-50%) scale(1);}
+    100%{width:520px;height:520px;opacity:0;transform:translate(-50%,-50%) scale(1.25);}}
   @keyframes btnglow{0%,100%{opacity:.45;}50%{opacity:1;}}
   @keyframes coverin{from{opacity:0;transform:scale(.97) translateY(10px);}to{opacity:1;transform:none;}}
 </style>
@@ -134,16 +149,25 @@
 </div>
 
 <script>
-function enterApp(){
+function enterApp(ev){
   var cw=document.getElementById('cover-click');
   if(cw){cw.classList.add('flash');}
+  try{
+    var b=document.getElementById('start-click').getBoundingClientRect();
+    var w=document.createElement('div');w.className='wave';
+    var cx=(ev&&ev.clientX)?ev.clientX:(b.left+b.width/2);
+    var cy=(ev&&ev.clientY)?ev.clientY:(b.top+b.height/2);
+    w.style.left=cx+'px';w.style.top=cy+'px';
+    document.body.appendChild(w);
+    setTimeout(function(){w.remove();},700);
+  }catch(e){}
   setTimeout(function(){
   document.getElementById('landing').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   },160);
 }
-document.getElementById('cover-click').onclick=enterApp;
-document.getElementById('start-click').onclick=(e)=>{e.stopPropagation();enterApp();};
+document.getElementById('cover-click').onclick=function(e){enterApp(e);};
+document.getElementById('start-click').onclick=(e)=>{e.stopPropagation();enterApp(e);};
 document.getElementById('home-btn').onclick=()=>{
   document.getElementById('app').classList.add('hidden');
   document.getElementById('landing').classList.remove('hidden');
