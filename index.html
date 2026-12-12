@@ -140,7 +140,7 @@
   <div class="step hidden" id="step-flow"></div>
 
   <footer>
-    <div class="disc"><b>AI-assisted reference only — final diagnosis by a veterinarian.</b> Look-alike conditions use different (even opposite) treatments; the wrong choice makes it worse. Bring these clues to your vet.</div>
+    <div class="disc"><b>AI-assisted reference only — final diagnosis by a veterinarian.</b> Look-alike conditions use different (even opposite) treatments; the wrong choice makes it worse. Bring these clues to your vet.<br><b>Emergency — go now, don't wait for morning:</b> cannot urinate at all · gums white or blue · collapse or unresponsive · laboured breathing · suspected poisoning.</div>
     <div class="brand">LYNX TEAM</div>
   </footer>
   </div><!-- /app -->
@@ -184,7 +184,7 @@ const flows = {
     question:"Is the belly soft with a fluid wave (may hear sloshing), or just bloated with no fluid?",
     options:[
       {label:"Soft, fluid wave (real ascites)", next:"belly_fluid"},
-      {label:"No fluid, just bloated", result:"<b>Malnutrition belly</b> (common in kittens / rescues): not ascites. Improve nutrition; the belly may not shrink back (becomes a primordial pouch) — normal. Don't rush to ultrasound."}
+      {label:"No fluid, just bloated", result:"<b>Not ascites</b> — but don't stop at 'fat'. Look at four things first: recent big meal / constipation, pregnancy (unspayed female), tumour or organ enlargement, and <b>pyometra</b> in an unspayed female (emergency). Kittens / rescues: malnutrition belly improves with feeding; the pouch may stay — normal."}
     ]
   },
   belly_fluid: {
@@ -198,10 +198,11 @@ const flows = {
   },
   jaundice: {
     title:"Jaundice, lethargic, not eating",
-    question:"Mainly pale gums (anemia), or vomiting + diarrhea?",
+    question:"Mainly pale gums (anemia), vomiting + diarrhea, or neither?",
     options:[
       {label:"Pale gums + jaundice", result:"Leaning <b>Hemotropic Mycoplasma</b>: hemolytic anemia, fever. First-line <b>doxycycline</b>; severe → transfusion."},
-      {label:"Vomiting + diarrhea (GI signs)", result:"Leaning <b>Triaditis</b> (cholangitis + pancreatitis + IBD): antibiotics + supportive care (antiemetics / fluids) first; steroids only after infection is ruled out — by the vet."}
+      {label:"Vomiting + diarrhea (GI signs)", result:"Leaning <b>Triaditis</b> (cholangitis + pancreatitis + IBD): antibiotics + supportive care (antiemetics / fluids) first; steroids only after infection is ruled out — by the vet."},
+      {label:"Neither — just yellow + off food", result:"Leaning <b>hepatic / cholestatic disease</b>: liver or bile duct itself (lipidosis, cholangitis, obstruction). Needs bloods (bilirubin, liver enzymes) + ultrasound — don't wait for GI signs."}
     ]
   },
   whitestool: {
@@ -224,10 +225,10 @@ const flows = {
   },
   collapse: {
     title:"Sudden collapse, swollen belly, pale gums",
-    question:"Is it a Siamese / Oriental Shorthair (white cat) with prior chronic wasting + jaundice?",
+    question:"Before this, was there weeks of weight loss + jaundice?",
     options:[
-      {label:"Yes (high-risk breed + liver history)", result:"Suspect <b>hepatic amyloidosis → liver rupture</b> (hemoperitoneum): emergency — stabilize BP, IV fluids, tap ascites (bloody), ultrasound. Confirmed by biopsy; no cure."},
-      {label:"No", result:"Check <b>trauma / other bleeding</b> (e.g. tumor rupture) first — emergency either way."}
+      {label:"Yes — chronic wasting, then sudden collapse", result:"Suspect <b>hepatic amyloidosis → liver rupture</b> (hemoperitoneum): emergency — stabilize BP, IV fluids, tap ascites (bloody), ultrasound. Confirmed by biopsy; no cure."},
+      {label:"No prior wasting — sudden onset", result:"Check <b>trauma / bleeding</b> (e.g. tumor rupture) first — emergency either way."}
     ]
   },
   blocked: {
@@ -235,7 +236,7 @@ const flows = {
     question:"Completely blocked (bladder hard like a ball), or still passing a little (blood-tinged)?",
     options:[
       {label:"Completely blocked, bladder hard & distended", result:"<b>Urethral blockage</b> (male-cat emergency): cannot pass urine. Emergency — immediate catheterization; untreated → uremia within 24h."},
-      {label:"Passing a little, blood-tinged", result:"Leaning <b>cystitis / FLUTD</b>: anti-inflammatory + pain relief, increase water intake, rule out infection."}
+      {label:"Passing a little, blood-tinged", result:"Leaning <b>cystitis / FLUTD</b>: pain relief first (avoid NSAIDs while blocked or dehydrated — kidney risk); urine culture before antibiotics; push water intake."}
     ]
   }
 };
