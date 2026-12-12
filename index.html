@@ -77,9 +77,15 @@
   @keyframes flashout{0%{opacity:1;}100%{opacity:0;}}
   .cover-wrap{transition:transform .25s ease;}
   .cover-wrap:hover{transform:scale(1.006);}
-  .btn-glow{position:absolute;left:6.4%;top:67.7%;width:17.9%;height:7.7%;border-radius:14px;cursor:pointer;box-shadow:0 0 20px rgba(255,150,60,.75),0 0 46px rgba(255,180,90,.4);animation:btnglow 2.4s ease-in-out infinite;}
+  .tagbar{position:absolute;left:5%;bottom:3.2%;display:flex;gap:2.4%;width:52%;z-index:3;pointer-events:none;}
+  .tagbar span{flex:1;display:flex;align-items:center;gap:7px;padding:1.05vh 1.1vw;
+    border-radius:999px;background:rgba(28,18,12,.62);border:1px solid rgba(255,196,120,.30);
+    color:#f0d9b4;font-size:clamp(9px,.83vw,15px);font-weight:600;letter-spacing:.2px;
+    white-space:nowrap;backdrop-filter:blur(3px);}
+  .tagbar b{color:#ffb464;font-size:1.15em;line-height:1;}
+  .btn-glow{position:absolute;left:8%;top:69.5%;width:15%;height:7%;border-radius:14px;cursor:pointer;box-shadow:0 0 20px rgba(255,150,60,.75),0 0 46px rgba(255,180,90,.4);animation:btnglow 2.4s ease-in-out infinite;}
   @keyframes btnglow{0%,100%{opacity:.45;}50%{opacity:1;}}
-  .halo-ring{position:absolute;left:69%;top:27%;width:33%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,208,138,.6);box-shadow:0 0 22px rgba(255,180,90,.3),inset 0 0 22px rgba(255,180,90,.15);animation:halospin 14s linear infinite;pointer-events:none;z-index:2;}
+  .halo-ring{position:absolute;left:65%;top:35%;width:31%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,208,138,.6);box-shadow:0 0 22px rgba(255,180,90,.3),inset 0 0 22px rgba(255,180,90,.15);animation:halospin 14s linear infinite;pointer-events:none;z-index:2;}
   .halo-ring::before{content:'';position:absolute;top:-5px;left:50%;margin-left:-5px;width:10px;height:10px;border-radius:50%;background:#ffd08a;box-shadow:0 0 12px rgba(255,200,120,.95);}
   @keyframes halospin{to{transform:translate(-50%,-50%) rotate(360deg);}}
   @keyframes coverin{from{opacity:0;transform:scale(.97) translateY(10px);}to{opacity:1;transform:none;}}
@@ -89,8 +95,13 @@
 <div class="wrap">
   <div id="landing">
     <div class="cover-wrap" id="cover-click">
-      <img class="cover-img" src="cover-v2.jpg" alt="Feline Differential Diagnosis — tap to start">
+      <img class="cover-img" src="cover-v3.jpg" alt="Feline Differential Diagnosis — tap to start">
       <div class="halo-ring"></div>
+      <div class="tagbar">
+        <span><b>◉</b>Interactive Protocol</span>
+        <span><b>⌘</b>Differential Analysis</span>
+        <span><b>⚠</b>Risk Assessment</span>
+      </div>
       <div class="btn-glow" id="start-click"></div>
     </div>
   </div>
